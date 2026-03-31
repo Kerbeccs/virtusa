@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Sample FpML 5.12 Interest Rate Swap
+  Use this to test the Trade Confirmation System.
+  Upload via: Frontend → New Trade → Upload FpML XML
+-->
+<FpML xmlns="http://www.fpml.org/FpML-5/confirmation"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.fpml.org/FpML-5/confirmation"
+      fpmlVersion="5-12">
+
+  <trade>
+    <tradeHeader>
+      <partyTradeIdentifier>
+        <partyReference href="party1"/>
+        <tradeId tradeIdScheme="http://www.example.com/trade-id">TRD-2026-IRS-00142</tradeId>
+      </partyTradeIdentifier>
+      <partyTradeIdentifier>
+        <partyReference href="party2"/>
+        <tradeId tradeIdScheme="http://www.example.com/trade-id">TRD-2026-IRS-00142</tradeId>
+      </partyTradeIdentifier>
+      <tradeDate>2026-03-28</tradeDate>
+    </tradeHeader>
+
+    <productType>InterestRateSwap</productType>
+
+    <swap>
+      <!-- Fixed Leg (Party A pays fixed) -->
+      <swapStream>
+        <payerPartyReference href="party1"/>
+        <receiverPartyReference href="party2"/>
+        <calculationPeriodDates>
+          <effectiveDate>
+            <unadjustedDate>2026-04-01</unadjustedDate>
+          </effectiveDate>
+          <terminationDate>
+            <unadjustedDate>2031-04-01</unadjustedDate>
+          </terminationDate>
+          <calculationPeriodDatesAdjustments>
+            <businessDayConvention>MODFOLLOWING</businessDayConvention>
+          </calculationPeriodDatesAdjustments>
+        </calculationPeriodDates>
+        <paymentDates>
+          <paymentFrequency>
+            <periodMultiplier>6</periodMultiplier>
+            <period>M</period>
+          </paymentFrequency>
+        </paymentDates>
+        <calculationPeriodAmount>
+          <calculation>
+            <notionalSchedule>
+              <notionalStepSchedule>
+                <initialValue>50000000</initialValue>
+                <currency>GBP</currency>
+              </notionalStepSchedule>
+            </notionalSchedule>
+            <fixedRateSchedule>
+              <initialValue>0.0325</initialValue>
+            </fixedRateSchedule>
+            <dayCountFraction>ACT/365.FIXED</dayCountFraction>
+          </calculation>
+        </calculationPeriodAmount>
+      </swapStream>
+
+      <!-- Floating Leg (Party B pays floating) -->
+      <swapStream>
+        <payerPartyReference href="party2"/>
+        <receiverPartyReference href="party1"/>
+        <calculationPeriodDates>
+          <effectiveDate>
+            <unadjustedDate>2026-04-01</unadjustedDate>
+          </effectiveDate>
+          <terminationDate>
+            <unadjustedDate>2031-04-01</unadjustedDate>
+          </terminationDate>
+          <calculationPeriodDatesAdjustments>
+            <businessDayConvention>MODFOLLOWING</businessDayConvention>
+          </calculationPeriodDatesAdjustments>
+        </calculationPeriodDates>
+        <paymentDates>
+          <paymentFrequency>
+            <periodMultiplier>3</periodMultiplier>
+            <period>M</period>
+          </paymentFrequency>
+        </paymentDates>
+        <calculationPeriodAmount>
+          <calculation>
+            <notionalSchedule>
+              <notionalStepSchedule>
+                <initialValue>50000000</initialValue>
+                <currency>GBP</currency>
+              </notionalStepSchedule>
+            </notionalSchedule>
+            <floatingRateCalculation>
+              <floatingRateIndex>GBP-SONIA</floatingRateIndex>
+              <spreadSchedule>
+                <initialValue>0.0050</initialValue>
+              </spreadSchedule>
+            </floatingRateCalculation>
+            <dayCountFraction>ACT/365.FIXED</dayCountFraction>
+          </calculation>
+        </calculationPeriodAmount>
+      </swapStream>
+    </swap>
+
+    <!-- Legal / Documentation -->
+    <documentation>
+      <masterAgreement>
+        <masterAgreementType>ISDA2002</masterAgreementType>
+        <governingLaw>English Law</governingLaw>
+      </masterAgreement>
+      <contractualDefinitions>ISDA2021</contractualDefinitions>
+    </documentation>
+  </trade>
+
+  <!-- Party Details -->
+  <party id="party1">
+    <partyId partyIdScheme="http://www.fpml.org/coding-scheme/external/iso17442">Virtusa Capital Ltd</partyId>
+  </party>
+  <party id="party2">
+    <partyId partyIdScheme="http://www.fpml.org/coding-scheme/external/iso17442">Global Investments PLC</partyId>
+  </party>
+
+</FpML>

@@ -1,0 +1,170 @@
+{
+  "version": "1.0.0",
+  "description": "FpML 5.12 XPath to Trade JSON field mapping. Used by parser_service to convert XML to standardized JSON.",
+  "field_mappings": {
+    "trade_id": {
+      "xml_path": ".//tradeHeader/partyTradeIdentifier/tradeId",
+      "json_key": "trade_id",
+      "type": "string",
+      "required": true
+    },
+    "trade_date": {
+      "xml_path": ".//tradeHeader/tradeDate",
+      "json_key": "dates.trade_date",
+      "type": "date",
+      "required": true
+    },
+    "product_type": {
+      "xml_path": ".//productType",
+      "json_key": "product_type",
+      "type": "string",
+      "required": true
+    },
+    "effective_date": {
+      "xml_path": ".//swap/swapStream[1]/calculationPeriodDates/effectiveDate/unadjustedDate",
+      "json_key": "dates.effective_date",
+      "type": "date",
+      "required": true,
+      "fallback_paths": [
+        ".//fra/adjustedEffectiveDate",
+        ".//fxSingleLeg/valueDate",
+        ".//creditDefaultSwap/generalTerms/effectiveDate/unadjustedDate"
+      ]
+    },
+    "maturity_date": {
+      "xml_path": ".//swap/swapStream[1]/calculationPeriodDates/terminationDate/unadjustedDate",
+      "json_key": "dates.maturity_date",
+      "type": "date",
+      "required": true,
+      "fallback_paths": [
+        ".//fra/adjustedTerminationDate",
+        ".//creditDefaultSwap/generalTerms/scheduledTerminationDate/unadjustedDate"
+      ]
+    },
+    "notional_amount": {
+      "xml_path": ".//swap/swapStream[1]/calculationPeriodAmount/calculation/notionalSchedule/notionalStepSchedule/initialValue",
+      "json_key": "notional.amount",
+      "type": "decimal",
+      "required": true,
+      "fallback_paths": [
+        ".//fra/notional/amount",
+        ".//fxSingleLeg/exchangedCurrency1/paymentAmount/amount",
+        ".//creditDefaultSwap/generalTerms/referenceInformation/referenceObligation/allGuarantees"
+      ]
+    },
+    "notional_currency": {
+      "xml_path": ".//swap/swapStream[1]/calculationPeriodAmount/calculation/notionalSchedule/notionalStepSchedule/currency",
+      "json_key": "notional.currency",
+      "type": "string",
+      "required": true,
+      "fallback_paths": [
+        ".//fra/notional/currency",
+        ".//fxSingleLeg/exchangedCurrency1/paymentAmount/currency"
+      ]
+    },
+    "fixed_rate": {
+      "xml_path": ".//swap/swapStream/calculationPeriodAmount/calculation/fixedRateSchedule/initialValue",
+      "json_key": "fixed_leg.fixed_rate",
+      "type": "decimal",
+      "required": false
+    },
+    "floating_rate_index": {
+      "xml_path": ".//swap/swapStream/calculationPeriodAmount/calculation/floatingRateCalculation/floatingRateIndex",
+      "json_key": "floating_leg.reference_rate",
+      "type": "string",
+      "required": false
+    },
+    "floating_spread": {
+      "xml_path": ".//swap/swapStream/calculationPeriodAmount/calculation/floatingRateCalculation/spreadSchedule/initialValue",
+      "json_key": "floating_leg.spread",
+      "type": "decimal",
+      "required": false
+    },
+    "day_count_fraction": {
+      "xml_path": ".//swap/swapStream/calculationPeriodAmount/calculation/dayCountFraction",
+      "json_key": "payment_terms.day_count_convention",
+      "type": "string",
+      "required": false
+    },
+    "payment_frequency_period": {
+      "xml_path": ".//swap/swapStream/paymentDates/paymentFrequency/period",
+      "json_key": "payment_terms.payment_frequency",
+      "type": "string",
+      "required": false
+    },
+    "business_day_convention": {
+      "xml_path": ".//swap/swapStream/calculationPeriodDates/calculationPeriodDatesAdjustments/businessDayConvention",
+      "json_key": "payment_terms.business_day_convention",
+      "type": "string",
+      "required": false
+    },
+    "party1_id": {
+      "xml_path": ".//party[1]/@id",
+      "json_key": "parties[0].party_id",
+      "type": "string",
+      "required": true
+    },
+    "party1_name": {
+      "xml_path": ".//party[1]/partyId",
+      "json_key": "parties[0].name",
+      "type": "string",
+      "required": true
+    },
+    "party2_id": {
+      "xml_path": ".//party[2]/@id",
+      "json_key": "parties[1].party_id",
+      "type": "string",
+      "required": true
+    },
+    "party2_name": {
+      "xml_path": ".//party[2]/partyId",
+      "json_key": "parties[1].name",
+      "type": "string",
+      "required": true
+    },
+    "governing_law": {
+      "xml_path": ".//documentation/masterAgreement/governingLaw",
+      "json_key": "legal.governing_law",
+      "type": "string",
+      "required": false
+    },
+    "master_agreement_type": {
+      "xml_path": ".//documentation/masterAgreement/masterAgreementType",
+      "json_key": "legal.master_agreement",
+      "type": "string",
+      "required": false
+    },
+    "contractual_definitions": {
+      "xml_path": ".//documentation/contractualDefinitions",
+      "json_key": "legal.contractual_definitions",
+      "type": "string",
+      "required": false
+    }
+  },
+  "product_type_detection": {
+    "swap": {
+      "xpath_indicator": ".//swap",
+      "maps_to": "IRS"
+    },
+    "fxSingleLeg": {
+      "xpath_indicator": ".//fxSingleLeg",
+      "maps_to": "FX_FORWARD"
+    },
+    "fxSwap": {
+      "xpath_indicator": ".//fxSwap",
+      "maps_to": "FX_SWAP"
+    },
+    "creditDefaultSwap": {
+      "xpath_indicator": ".//creditDefaultSwap",
+      "maps_to": "CDS"
+    },
+    "equitySwap": {
+      "xpath_indicator": ".//returnSwap",
+      "maps_to": "EQUITY_SWAP"
+    },
+    "swaption": {
+      "xpath_indicator": ".//swaption",
+      "maps_to": "SWAPTION"
+    }
+  }
+}

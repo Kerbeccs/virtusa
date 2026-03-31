@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Meta TCE — AI/ML-Driven Trade Confirmation Automation with intelligent template retrieval and dual validation.">
+    <title>Meta TCE — Trade Confirmation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- ─── Sidebar Navigation ──────────────────────────── -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <span class="brand-icon">◆</span>
+            <span class="brand-text">Meta TCE</span>
+        </div>
+        <ul class="nav-links">
+            <li>
+                <a href="#dashboard" class="nav-link active" data-page="dashboard" id="nav-dashboard">
+                    <span class="nav-icon">◫</span>
+                    <span class="nav-label">Dashboard</span>
+                    <span class="nav-desc">Overview & metrics</span>
+                </a>
+            </li>
+            <li>
+                <a href="#trade-input" class="nav-link" data-page="trade-input" id="nav-trade-input">
+                    <span class="nav-icon">⊕</span>
+                    <span class="nav-label">New Trade</span>
+                    <span class="nav-desc">Upload or enter trade</span>
+                </a>
+            </li>
+            <li>
+                <a href="#templates" class="nav-link" data-page="templates" id="nav-templates">
+                    <span class="nav-icon">◧</span>
+                    <span class="nav-label">Templates</span>
+                    <span class="nav-desc">Template retrieval</span>
+                </a>
+            </li>
+            <li>
+                <a href="#validation" class="nav-link" data-page="validation" id="nav-validation">
+                    <span class="nav-icon">◈</span>
+                    <span class="nav-label">Validation</span>
+                    <span class="nav-desc">Dual engine results</span>
+                </a>
+            </li>
+            <li>
+                <a href="#document" class="nav-link" data-page="document" id="nav-document">
+                    <span class="nav-icon">▤</span>
+                    <span class="nav-label">Document</span>
+                    <span class="nav-desc">Preview & export</span>
+                </a>
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <span class="version-tag">v1.0.0</span>
+        </div>
+    </nav>
+
+    <!-- ─── Main Content ────────────────────────────────── -->
+    <main class="main-content" id="main-content">
+        <!-- Dashboard Page -->
+        <section class="page active" id="page-dashboard">
+            <div class="page-header">
+                <h1 class="page-title">Dashboard</h1>
+                <p class="page-subtitle">System overview and recent activity</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid" id="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-total-trades">0</div>
+                    <div class="stat-label">Total Trades</div>
+                    <div class="stat-desc">All processed trades</div>
+                </div>
+                <div class="stat-card stat-card--teal">
+                    <div class="stat-value" id="stat-validated">0</div>
+                    <div class="stat-label">Validated</div>
+                    <div class="stat-desc">Passed dual validation</div>
+                </div>
+                <div class="stat-card stat-card--amber">
+                    <div class="stat-value" id="stat-pending">0</div>
+                    <div class="stat-label">Pending Review</div>
+                    <div class="stat-desc">Awaiting human review</div>
+                </div>
+                <div class="stat-card stat-card--rose">
+                    <div class="stat-value" id="stat-high-risk">0</div>
+                    <div class="stat-label">High Risk</div>
+                    <div class="stat-desc">Requires escalation</div>
+                </div>
+            </div>
+
+            <!-- System Info -->
+            <div class="card" id="system-info-card">
+                <div class="card-header">
+                    <h2 class="card-title">System Architecture</h2>
+                </div>
+                <div class="card-body">
+                    <div class="arch-grid">
+                        <div class="arch-block">
+                            <div class="arch-icon teal">⚙</div>
+                            <div class="arch-label">Machine 1</div>
+                            <div class="arch-name">Intelligent Retrieval</div>
+                            <div class="arch-desc">Vector search + relationship filtering to find the best template for any trade</div>
+                        </div>
+                        <div class="arch-block">
+                            <div class="arch-icon indigo">◈</div>
+                            <div class="arch-label">Machine 2</div>
+                            <div class="arch-name">Dual Validation</div>
+                            <div class="arch-desc">Deterministic checks + semantic comparison with weighted risk scoring</div>
+                        </div>
+                        <div class="arch-block">
+                            <div class="arch-icon violet">▤</div>
+                            <div class="arch-label">Output</div>
+                            <div class="arch-name">Document Generation</div>
+                            <div class="arch-desc">Jinja2 assembly with clause injection, field autofill, and risk annotation</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Trades -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Recent Trades</h2>
+                </div>
+                <div class="card-body">
+                    <table class="data-table" id="recent-trades-table">
+                        <thead>
+                            <tr>
+                                <th>Trade ID</th>
+                                <th>Product</th>
+                                <th>Notional</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-trades-body">
+                            <tr class="empty-row">
+                                <td colspan="5">No trades yet — upload your first trade to get started</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trade Input Page -->
+        <section class="page" id="page-trade-input">
+            <div class="page-header">
+                <h1 class="page-title">New Trade</h1>
+                <p class="page-subtitle">Upload FpML XML or enter trade details manually</p>
+            </div>
+
+            <!-- Input Method Tabs -->
+            <div class="tab-bar" id="input-tabs">
+                <button class="tab active" data-tab="xml-upload" id="tab-xml">XML Upload</button>
+                <button class="tab" data-tab="json-input" id="tab-json">JSON Input</button>
+                <button class="tab" data-tab="form-input" id="tab-form">Form Entry</button>
+            </div>
+
+            <!-- XML Upload -->
+            <div class="tab-content active" id="tab-content-xml-upload">
+                <div class="card">
+                    <div class="card-header"><h2 class="card-title">Upload FpML XML</h2></div>
+                    <div class="card-body">
+                        <div class="upload-zone" id="xml-drop-zone">
+                            <div class="upload-icon">⊕</div>
+                            <div class="upload-text">Drop FpML XML file here or click to browse</div>
+                            <div class="upload-hint">Supports FpML 5.12 confirmation format</div>
+                            <input type="file" id="xml-file-input" accept=".xml" hidden>
+                        </div>
+                        <div class="textarea-group" style="margin-top:20px;">
+                            <label class="field-label">Or paste XML content:</label>
+                            <textarea id="xml-paste-input" class="code-input" rows="12" placeholder="<?xml version=&quot;1.0&quot;?>&#10;<dataDocument xmlns=&quot;http://www.fpml.org/FpML-5/confirmation&quot;>&#10;  ...&#10;</dataDocument>"></textarea>
+                        </div>
+                        <button class="btn btn-primary" id="btn-parse-xml" style="margin-top:16px;">Parse XML</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JSON Input -->
+            <div class="tab-content" id="tab-content-json-input">
+                <div class="card">
+                    <div class="card-header"><h2 class="card-title">Enter Trade JSON</h2></div>
+                    <div class="card-body">
+                        <textarea id="json-input" class="code-input" rows="18" placeholder='{&#10;  "trade_id": "TRD-001",&#10;  "product_type": "IRS",&#10;  "asset_class": "Interest Rate",&#10;  "dates": { ... },&#10;  "notional": { "amount": 50000000, "currency": "USD" },&#10;  "parties": [ ... ]&#10;}'></textarea>
+                        <button class="btn btn-primary" id="btn-parse-json" style="margin-top:16px;">Parse JSON</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Input -->
+            <div class="tab-content" id="tab-content-form-input">
+                <div class="card">
+                    <div class="card-header"><h2 class="card-title">Trade Details Form</h2></div>
+                    <div class="card-body">
+                        <form id="trade-form" class="trade-form">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="field-label" for="form-trade-id">Trade ID</label>
+                                    <input type="text" id="form-trade-id" class="form-input" placeholder="TRD-2024-001" required>
+                                    <span class="field-hint">Unique trade identifier</span>
+                                </div>
+                                <div class="form-group">
+                                    <label class="field-label" for="form-product-type">Product Type</label>
+                                    <select id="form-product-type" class="form-input" required>
+                                        <option value="IRS">Interest Rate Swap</option>
+                                        <option value="FX_FORWARD">FX Forward</option>
+                                        <option value="FX_SWAP">FX Swap</option>
+                                        <option value="CDS">Credit Default Swap</option>
+                                        <option value="EQUITY_SWAP">Equity Swap</option>
+                                        <option value="SWAPTION">Swaption</option>
+                                    </select>
+                                    <span class="field-hint">Derivative product category</span>
+                                </div>
+                                <div class="form-group">
+                                    <label class="field-label" for="form-notional">Notional Amount</label>
+                                    <input type="number" id="form-notional" class="form-input" placeholder="50000000" required>
+                                    <span class="field-hint">Principal amount (numeric)</span>
+                                </div>
+                                <div class="form-group">
+                                    <label class="field-label" for="form-currency">Currency</label>
+                                    <select id="form-currency" class="form-input" required>
+                                        <option value="USD">USD — US Dollar</option>
+                                        <option value="EUR">EUR — Euro</option>
+                                        <option value="GBP">GBP — British Pound</option>
+                                        <option value="JPY">JPY — Japanese Yen</option>
+                                        <option value="CHF">CHF — Swiss Franc</option>
+                                    </select>
+                                    <span class="field-hint">ISO 4217 currency code</span>
+                                </div>
+                                <div class="form-group">
+                                    <label class="field-label" for="form-trade-date">Trade Date</label>
+                                    <input type="date" id="form-trade-date" class="form-input" required>
+                                    <span class="field-hint">Date trade was executed</span>
+                                </div>
+                                <div class="form-group">
+                                    <label class="field-label" for="form-effective-date">Effective Date</label>
+                                    <input type="date" id="form-effective-date" class="form-input" required>
+                                    <span class="field-hint">Trade start date</span>
+                                </div>
+                                <div class="form-group">
+                                    <label class="field-label" for="form-maturity-date">Maturity Date</label>
+                                    <input type="date" id="form-maturity-date" class="form-input" required>
+                                    <span class="field-hint">Trade end date</span>
+                                </div>
+                                <div class="form-group">
+                                    <label class="field-label" for="form-governing-law">Governing Law</label>
+                                    <select id="form-governing-law" class="form-input">
+                                        <option value="English Law">English Law</option>
+                                        <option value="New York Law">New York Law</option>
+                                        <option value="Japanese Law">Japanese Law</option>
+                                    </select>
+                                    <span class="field-hint">Legal jurisdiction</span>
+                                </div>
+                            </div>
+                            <div class="form-section-title">Counterparty 1 (Dealer)</div>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="field-label" for="form-party1-name">Name</label>
+                                    <input type="text" id="form-party1-name" class="form-input" placeholder="Bank of Example" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="field-label" for="form-party1-lei">LEI Code</label>
+                                    <input type="text" id="form-party1-lei" class="form-input" placeholder="549300EXAMPLE1LEI00">
+                                </div>
+                            </div>
+                            <div class="form-section-title">Counterparty 2</div>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="field-label" for="form-party2-name">Name</label>
+                                    <input type="text" id="form-party2-name" class="form-input" placeholder="Global Investment Corp" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="field-label" for="form-party2-lei">LEI Code</label>
+                                    <input type="text" id="form-party2-lei" class="form-input" placeholder="549300EXAMPLE2LEI00">
+                                </div>
+                            </div>
+                            <div class="form-section-title">Swap Details (if applicable)</div>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="field-label" for="form-fixed-rate">Fixed Rate (%)</label>
+                                    <input type="number" id="form-fixed-rate" class="form-input" placeholder="3.25" step="0.01">
+                                    <span class="field-hint">Annual fixed rate percentage</span>
+                                </div>
+                                <div class="form-group">
+                                    <label class="field-label" for="form-float-index">Floating Rate Index</label>
+                                    <select id="form-float-index" class="form-input">
+                                        <option value="">None</option>
+                                        <option value="USD-SOFR-COMPOUND">SOFR</option>
+                                        <option value="EUR-EURIBOR-Reuters">EURIBOR</option>
+                                        <option value="GBP-SONIA-COMPOUND">SONIA</option>
+                                    </select>
+                                    <span class="field-hint">Floating rate benchmark</span>
+                                </div>
+                                <div class="form-group">
+                                    <label class="field-label" for="form-spread">Spread (bps)</label>
+                                    <input type="number" id="form-spread" class="form-input" placeholder="50" step="1">
+                                    <span class="field-hint">Spread over floating rate in basis points</span>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary" id="btn-submit-form">Submit Trade</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Parse Result Preview -->
+            <div class="card" id="parse-result-card" style="display:none;">
+                <div class="card-header">
+                    <h2 class="card-title">Parsed Trade</h2>
+                    <div class="card-actions">
+                        <button class="btn btn-sm btn-primary" id="btn-process-full" style="margin-right:8px;">⚡ Process Trade (Full Pipeline)</button>
+                        <button class="btn btn-sm btn-outline" id="btn-proceed-validate">Run Validation →</button>
+                        <button class="btn btn-sm btn-outline" id="btn-proceed-template">Find Templates →</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <pre class="json-preview" id="parse-result-json"></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Templates Page -->
+        <section class="page" id="page-templates">
+            <div class="page-header">
+                <h1 class="page-title">Template Retrieval</h1>
+                <p class="page-subtitle">Find matching templates using intelligent search</p>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Matching Templates</h2>
+                </div>
+                <div class="card-body">
+                    <div id="template-results" class="template-results">
+                        <div class="empty-state">
+                            <span class="empty-icon">◧</span>
+                            <p>Upload a trade first to find matching templates</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Retrieved Clauses</h2>
+                </div>
+                <div class="card-body">
+                    <div id="clause-results" class="clause-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Validation Page -->
+        <section class="page" id="page-validation">
+            <div class="page-header">
+                <h1 class="page-title">Validation Engine</h1>
+                <p class="page-subtitle">Deterministic checks + semantic comparison + risk scoring</p>
+            </div>
+
+            <!-- Risk Score Banner -->
+            <div class="risk-banner" id="risk-banner" style="display:none;">
+                <div class="risk-score-circle" id="risk-score-circle">
+                    <span class="risk-score-value" id="risk-score-value">0</span>
+                </div>
+                <div class="risk-details">
+                    <div class="risk-level" id="risk-level-text">—</div>
+                    <div class="risk-recommendation" id="risk-recommendation">Run validation to see results</div>
+                </div>
+            </div>
+
+            <!-- Validation Results -->
+            <div class="validation-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Deterministic Checks</h2>
+                        <span class="badge" id="det-badge">—</span>
+                    </div>
+                    <div class="card-body">
+                        <div id="det-results" class="check-list">
+                            <div class="empty-state"><p>No validation run yet</p></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Semantic Deviations</h2>
+                        <span class="badge" id="sem-badge">—</span>
+                    </div>
+                    <div class="card-body">
+                        <div id="sem-results" class="deviation-list">
+                            <div class="empty-state"><p>No semantic comparison run yet</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Document Page -->
+        <section class="page" id="page-document">
+            <div class="page-header">
+                <h1 class="page-title">Confirmation Document</h1>
+                <p class="page-subtitle">Preview generated confirmation and export</p>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Document Preview</h2>
+                    <div class="card-actions">
+                        <button class="btn btn-sm btn-primary" id="btn-generate-doc">Generate Document</button>
+                        <button class="btn btn-sm btn-outline" id="btn-export-html">Export HTML</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="document-preview" class="document-preview">
+                        <div class="empty-state">
+                            <span class="empty-icon">▤</span>
+                            <p>Process a trade and run validation to generate a confirmation document</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/tradeInput.js"></script>
+    <script src="js/templateView.js"></script>
+    <script src="js/validationView.js"></script>
+    <script src="js/documentPreview.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

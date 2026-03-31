@@ -1,0 +1,213 @@
+{
+  "version": "1.0.0",
+  "description": "Seed clause library derived from ISDA 2021 Definitions, Master Agreement, and regulatory standards. Each clause is typed, jurisdictioned, and regulation-linked where applicable.",
+  "clauses": [
+    {
+      "title": "Fixed Rate Payment Obligation",
+      "text": "On each Payment Date, the Fixed Rate Payer shall pay to the Floating Rate Payer an amount calculated as the product of (a) the Fixed Rate, (b) the Calculation Amount, and (c) the applicable Day Count Fraction for the relevant Calculation Period.",
+      "clause_type": "payment",
+      "jurisdiction": null,
+      "source": "ISDA 2021 Definitions",
+      "regulation_ref": null
+    },
+    {
+      "title": "Floating Rate Payment Obligation",
+      "text": "On each Payment Date, the Floating Rate Payer shall pay to the Fixed Rate Payer an amount calculated by reference to the Floating Rate Option, plus or minus the Spread, applied to the Calculation Amount for the relevant Calculation Period, using the applicable Day Count Fraction.",
+      "clause_type": "payment",
+      "jurisdiction": null,
+      "source": "ISDA 2021 Definitions",
+      "regulation_ref": null
+    },
+    {
+      "title": "Payment Netting",
+      "text": "If on any date amounts would otherwise be payable in the same currency by each party to the other, then on such date each party's obligation to make payment of any such amount will be automatically satisfied and discharged, and the party owing the larger aggregate amount shall pay the excess of that amount over the aggregate amount owed by the other party.",
+      "clause_type": "netting",
+      "jurisdiction": null,
+      "source": "ISDA 2002 Master Agreement",
+      "regulation_ref": null
+    },
+    {
+      "title": "Early Termination — Events of Default",
+      "text": "If an Event of Default has occurred and is continuing, the Non-defaulting Party may, by not more than 20 days notice to the Defaulting Party, designate a day not earlier than the day such notice is effective as an Early Termination Date in respect of all outstanding Transactions.",
+      "clause_type": "termination",
+      "jurisdiction": null,
+      "source": "ISDA 2002 Master Agreement",
+      "regulation_ref": null
+    },
+    {
+      "title": "Early Termination — Termination Events",
+      "text": "Upon the occurrence of a Termination Event, any Affected Party may, by not more than 20 days notice to the other party, designate a day as an Early Termination Date in respect of all Affected Transactions. The Close-out Amount shall be determined by the Determining Party in good faith.",
+      "clause_type": "termination",
+      "jurisdiction": null,
+      "source": "ISDA 2002 Master Agreement",
+      "regulation_ref": null
+    },
+    {
+      "title": "Failure to Pay or Deliver",
+      "text": "A party fails to make any payment or delivery when due under this Agreement or any Credit Support Document, and such failure is not remedied on or before the third Local Business Day after notice of such failure is given to such party.",
+      "clause_type": "default_event",
+      "jurisdiction": null,
+      "source": "ISDA 2002 Master Agreement",
+      "regulation_ref": null
+    },
+    {
+      "title": "Cross-Default",
+      "text": "A default, event of default, or other similar condition or event occurs under one or more agreements relating to Specified Indebtedness of a party, which has resulted in such Specified Indebtedness becoming, or becoming capable of being declared, due and payable under such agreements before it would otherwise have been due and payable.",
+      "clause_type": "default_event",
+      "jurisdiction": null,
+      "source": "ISDA 2002 Master Agreement",
+      "regulation_ref": null
+    },
+    {
+      "title": "Collateral Posting — Credit Support",
+      "text": "Upon a demand made on or after the relevant Valuation Date, the Pledgor shall transfer to the Secured Party eligible collateral having a Value at least equal to the applicable Delivery Amount, rounded upward to the nearest integral multiple of the Minimum Transfer Amount.",
+      "clause_type": "collateral",
+      "jurisdiction": null,
+      "source": "ISDA Credit Support Annex",
+      "regulation_ref": null
+    },
+    {
+      "title": "Collateral Substitution Rights",
+      "text": "The Pledgor may on any Local Business Day by notice to the Secured Party, request a substitution of Posted Credit Support by transferring replacement Eligible Credit Support having a Value at least equal to the Value of the Posted Credit Support being replaced.",
+      "clause_type": "collateral",
+      "jurisdiction": null,
+      "source": "ISDA Credit Support Annex",
+      "regulation_ref": null
+    },
+    {
+      "title": "EMIR Reporting Obligation",
+      "text": "The parties acknowledge their respective obligations under Regulation (EU) No 648/2012 (EMIR) to report details of this transaction to a registered or recognised trade repository. Each party shall be responsible for its own reporting obligations and shall cooperate in providing necessary data.",
+      "clause_type": "regulatory",
+      "jurisdiction": "UK",
+      "source": "Regulatory",
+      "regulation_ref": "EMIR Article 9"
+    },
+    {
+      "title": "EMIR Clearing Threshold Notification",
+      "text": "Each party represents that it has performed the calculation required under EMIR Article 10 to determine whether it exceeds the clearing threshold. A party that exceeds the clearing threshold shall notify the other party and comply with the applicable clearing obligation.",
+      "clause_type": "regulatory",
+      "jurisdiction": "EU",
+      "source": "Regulatory",
+      "regulation_ref": "EMIR Article 10"
+    },
+    {
+      "title": "Dodd-Frank Transaction Reporting",
+      "text": "This Transaction is subject to the reporting requirements of the Commodity Exchange Act as amended by Title VII of the Dodd-Frank Wall Street Reform and Consumer Protection Act. The Reporting Counterparty shall report all required swap data to a registered swap data repository.",
+      "clause_type": "regulatory",
+      "jurisdiction": "US",
+      "source": "Regulatory",
+      "regulation_ref": "Dodd-Frank Section 723"
+    },
+    {
+      "title": "Dodd-Frank Business Conduct Standards",
+      "text": "The Swap Dealer represents that it has complied with the business conduct standards under CFTC Regulations 23.430-23.434, including disclosure of material risks, characteristics, incentives, and conflicts of interest related to this swap transaction.",
+      "clause_type": "regulatory",
+      "jurisdiction": "US",
+      "source": "Regulatory",
+      "regulation_ref": "Dodd-Frank CFTC 23.431"
+    },
+    {
+      "title": "Representation — Authority and Capacity",
+      "text": "Each party represents to the other party that it has the power and authority to enter into this Transaction, to exercise its rights and perform its obligations hereunder, and that such entry, exercise, and performance do not violate or conflict with any law, rule, regulation, order, or contractual restriction binding on it.",
+      "clause_type": "representation",
+      "jurisdiction": null,
+      "source": "ISDA 2002 Master Agreement",
+      "regulation_ref": null
+    },
+    {
+      "title": "Representation — No Reliance",
+      "text": "Each party represents that it is acting for its own account, has made its own independent decisions to enter into this Transaction, is not relying on any communication from the other party as investment advice or recommendation, and is capable of assessing the merits and risks of this Transaction.",
+      "clause_type": "representation",
+      "jurisdiction": null,
+      "source": "ISDA 2002 Master Agreement",
+      "regulation_ref": null
+    },
+    {
+      "title": "Governing Law — English Law",
+      "text": "This Agreement and each Transaction entered into hereunder shall be governed by and construed in accordance with the laws of England and Wales. The parties submit to the exclusive jurisdiction of the English courts.",
+      "clause_type": "legal",
+      "jurisdiction": "UK",
+      "source": "ISDA 2002 Master Agreement",
+      "regulation_ref": null
+    },
+    {
+      "title": "Governing Law — New York Law",
+      "text": "This Agreement and each Transaction entered into hereunder shall be governed by and construed in accordance with the laws of the State of New York (without reference to choice of law doctrine). The parties submit to the non-exclusive jurisdiction of the courts of the State and County of New York.",
+      "clause_type": "legal",
+      "jurisdiction": "US",
+      "source": "ISDA 2002 Master Agreement",
+      "regulation_ref": null
+    },
+    {
+      "title": "Force Majeure",
+      "text": "If by reason of force majeure or act of state occurring after a Transaction is entered into, a party to such Transaction is prevented from or hindered in performing its obligations, the affected party shall provide notice thereof and the parties shall negotiate in good faith to resolve the situation.",
+      "clause_type": "force_majeure",
+      "jurisdiction": null,
+      "source": "ISDA 2002 Master Agreement",
+      "regulation_ref": null
+    },
+    {
+      "title": "Material Risk Disclosure — Interest Rate Swaps",
+      "text": "An interest rate swap involves the exchange of interest rate payment obligations. The value of the swap will fluctuate based on changes in interest rates. A party receiving a fixed rate faces the risk that market rates will rise, reducing the relative value of the fixed payments received. Conversely, a party paying a fixed rate faces the risk that market rates will fall.",
+      "clause_type": "disclosure",
+      "jurisdiction": null,
+      "source": "ISDA General Disclosure Statement",
+      "regulation_ref": null
+    },
+    {
+      "title": "Material Risk Disclosure — Counterparty Credit Risk",
+      "text": "Each party is exposed to the credit risk of the other party. If a party defaults on its obligations, the non-defaulting party may suffer losses. The extent of credit exposure varies over the life of the transaction based on market movements and remaining cash flows.",
+      "clause_type": "disclosure",
+      "jurisdiction": null,
+      "source": "ISDA General Disclosure Statement",
+      "regulation_ref": null
+    },
+    {
+      "title": "MiFID II Pre-Trade Transparency",
+      "text": "Where applicable, this Transaction is subject to the pre-trade and post-trade transparency requirements under Directive 2014/65/EU (MiFID II) and Regulation (EU) No 600/2014 (MiFIR). The parties shall comply with all applicable reporting and transparency obligations.",
+      "clause_type": "regulatory",
+      "jurisdiction": "EU",
+      "source": "Regulatory",
+      "regulation_ref": "MiFID II Article 8"
+    },
+    {
+      "title": "Calculation Agent Designation",
+      "text": "The Calculation Agent shall be responsible for determining any rate, amount, or date required to be determined under this Transaction. The Calculation Agent shall exercise its duties in good faith and in a commercially reasonable manner. Unless otherwise specified, the Calculation Agent shall be the Fixed Rate Payer.",
+      "clause_type": "payment",
+      "jurisdiction": null,
+      "source": "ISDA 2021 Definitions",
+      "regulation_ref": null
+    },
+    {
+      "title": "Amendments and Waivers",
+      "text": "No amendment, modification, or waiver of any provision of this Agreement will be effective unless in writing and signed by each of the parties or confirmed by an authorized exchange of electronic messages. A failure or delay in exercising any right shall not operate as a waiver thereof.",
+      "clause_type": "legal",
+      "jurisdiction": null,
+      "source": "ISDA 2002 Master Agreement",
+      "regulation_ref": null
+    },
+    {
+      "title": "SFTR Reporting Obligation",
+      "text": "Where this Transaction constitutes a securities financing transaction within the meaning of Regulation (EU) 2015/2365 (SFTR), the parties shall report the details of any such transaction to a registered trade repository in accordance with the applicable reporting requirements.",
+      "clause_type": "regulatory",
+      "jurisdiction": "EU",
+      "source": "Regulatory",
+      "regulation_ref": "SFTR Article 4"
+    }
+  ],
+  "clause_dependencies": [
+    { "clause_title": "Early Termination — Events of Default", "depends_on": "Failure to Pay or Deliver" },
+    { "clause_title": "Early Termination — Events of Default", "depends_on": "Cross-Default" },
+    { "clause_title": "Collateral Substitution Rights", "depends_on": "Collateral Posting — Credit Support" },
+    { "clause_title": "EMIR Clearing Threshold Notification", "depends_on": "EMIR Reporting Obligation" },
+    { "clause_title": "Dodd-Frank Business Conduct Standards", "depends_on": "Dodd-Frank Transaction Reporting" }
+  ],
+  "jurisdiction_regulations": [
+    { "jurisdiction": "UK", "regulation": "EMIR Article 9", "clause_title": "EMIR Reporting Obligation" },
+    { "jurisdiction": "EU", "regulation": "EMIR Article 10", "clause_title": "EMIR Clearing Threshold Notification" },
+    { "jurisdiction": "EU", "regulation": "MiFID II Article 8", "clause_title": "MiFID II Pre-Trade Transparency" },
+    { "jurisdiction": "EU", "regulation": "SFTR Article 4", "clause_title": "SFTR Reporting Obligation" },
+    { "jurisdiction": "US", "regulation": "Dodd-Frank Section 723", "clause_title": "Dodd-Frank Transaction Reporting" },
+    { "jurisdiction": "US", "regulation": "Dodd-Frank CFTC 23.431", "clause_title": "Dodd-Frank Business Conduct Standards" }
+  ]
+}
